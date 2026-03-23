@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ver Tutorial - CreaTutorial</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .view-steps-container {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        .view-step {
+            display: flex;
+            gap: 15px;
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+        }
+        
+        .view-step-number {
+            background-color: #4a6bff;
+            color: white;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            font-weight: bold;
+            flex-shrink: 0;
+        }
+        
+        .view-step-content {
+            flex: 1;
+        }
+        
+        .view-step-image {
+            width: 100%;
+            max-width: 600px;
+            border: 1px solid #eee;
+            border-radius: 6px;
+            margin-bottom: 15px;
+        }
+        
+        .view-step-description {
+            font-size: 16px;
+            line-height: 1.5;
+        }
+        
+        .error-message {
+            text-align: center;
+            padding: 40px;
+            color: #dc3545;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="logo">
+                <span>📝</span> CreaTutorial
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <div id="tutorialViewer">
+            <h1 id="viewTitle" style="margin: 20px 0;">Cargando tutorial...</h1>
+            <div id="viewSteps" class="view-steps-container">
+                <!-- Los pasos se cargarán dinámicamente -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // Obtener ID de tutorial de la URL
+            const urlParams = new URLSearchParams(window.location.search);
+            const tutorialId = urlParams.get('id');
+            
+            if (!tutorialId) {
+                showError('ID de tutorial no especificado');
+                return;
+            }
+            
+            loadTutorial(tutorialId);
+        });
+
+        function loadTutorial(id) {
+            const tutorialData = localStorage.getItem(`tutorial_${id}`);
+            
+            if (!tutorialData) {
+                showError('Tutorial no encontrado');
+                return;
+            }
+            
+            const tutorial = JSON.parse(tutorialData);
+            renderTutorial(tutorial);
+        }
+
+        function renderTutorial(tutorial) {
+            document.getElementById('viewTitle').textContent = tutorial.title;
+            
+            const stepsContainer = document.getElementById('viewSteps');
+            stepsContainer.innerHTML = '';
+            
+            tutorial.steps.forEach((step, index) => {
+                const stepElement = document.createElement('div');
+                stepElement.className = 'view-step';
+                
+                stepElement.innerHTML = `
+                    <div class="view-step-number">${index + 1}</div>
+                    <div class="view-step-content">
+                        <img src="${step.imageUrl}" alt="Paso ${index + 1}" class="view-step-image">
+                        <div class="view-step-description">${step.description}</div>
+                    </div>
+                `;
+                
+                stepsContainer.appendChild(stepElement);
+            });
+        }
+
+        function showError(message) {
+            document.getElementById('viewTitle').textContent = 'Error';
+            document.getElementById('viewSteps').innerHTML = `
+                <div class="error-message">
+                    <p>${message}</p>
+                    <p><a href="index.html">Volver al inicio</a></p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>

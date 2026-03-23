@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CreaTutorial - Creador de Instructivos</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/fabric.js/5.3.1/fabric.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+</head>
+<body>
+    <header style="background: #dde2f6; padding: 10px 0;">
+        <div class="container" style="display: flex; align-items: center; justify-content: center; gap: 5px;">
+            <img src="ivuo.png" alt="Logo de CreaTutorial IVUO" style="height: 70px;">
+            <span style="font-size: 1.8rem; font-weight: bold;">CreaTutorial IVUO</span>
+        </div>
+    </header>
+
+    <div class="container">
+        <div class="toolbar">
+            <div>
+                <button id="startCaptureBtn" class="btn btn-primary">
+                    <span>📷</span> Iniciar Captura
+                </button>
+                <button id="newTutorialBtn" class="btn btn-secondary">
+                    <span>📋</span> Nuevo Tutorial
+                </button>
+            </div>
+            <div>
+                <button id="saveBtn" class="btn btn-secondary">
+                    <span>💾</span> Guardar
+                </button>
+                <button id="shareBtn" class="btn btn-secondary">
+                    <span>🔗</span> Compartir
+                </button>
+                <button id="exportPdfBtn" class="btn btn-secondary">
+                    <span>📄</span> Exportar PDF
+                </button>
+            </div>
+        </div>
+
+        <div class="workspace">
+            <div class="panel capture-area">
+                <div class="capture-controls">
+                    <div>
+                        <span><strong>Área de captura</strong></span>
+                    </div>
+                    <button id="captureBtn" class="btn btn-primary">Capturar paso</button>
+                </div>
+                <div class="capture-screen" id="captureScreen">
+                    <div class="placeholder-screen">
+                        <div class="placeholder-icon">📸</div>
+                        <p>Haz clic en "Iniciar Captura" para comenzar a grabar tu tutorial</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="panel tutorial-panel">
+                <div class="tutorial-header">
+                    <input type="text" id="tutorialTitle" placeholder="Título del tutorial" style="width: 100%; padding: 5px; border: none; font-size: 16px; font-weight: bold;">
+                </div>
+                <div class="steps-container" id="stepsContainer">
+                    <!-- Los pasos se generarán dinámicamente aquí -->
+                </div>
+                <div class="share-panel">
+                    <div style="font-weight: bold; margin-bottom: 5px;">Enlace para compartir:</div>
+                    <div style="display: flex; gap: 10px;">
+                        <input type="text" id="shareLink" class="share-input" readonly value="https://creatutorial.app/t/ejemplo123">
+                        <button id="copyLinkBtn" class="btn btn-secondary">Copiar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para editar paso -->
+    <div class="modal" id="editStepModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title">Editar paso</div>
+                <button class="modal-close" id="closeModal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div style="margin-bottom: 15px;">
+                    <label for="stepDescription" style="display: block; margin-bottom: 5px; font-weight: bold;">Descripción:</label>
+                    <textarea id="stepDescription" class="step-description" style="width: 100%; min-height: 100px;"></textarea>
+                </div>
+                <div>
+                    <img id="stepImage" src="/api/placeholder/400/250" alt="Captura de pantalla" style="width: 100%; border-radius: 4px; border: 1px solid #ddd;">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" id="cancelEditBtn">Cancelar</button>
+                <button class="btn btn-primary" id="saveEditBtn">Guardar cambios</button>
+            </div>
+        </div>
+    </div>
+<!-- Modal para editar imagen -->
+    <div class="modal" id="editImageModal">
+    <div class="modal-content" style="width: 90%; max-width: 800px;">
+        <div class="modal-header">
+            <div class="modal-title">Editar imagen</div>
+            <button class="modal-close" id="closeImageModal">&times;</button>
+        </div>
+        <div class="modal-body">
+            <div class="image-editor-toolbar" style="margin-bottom: 15px; display: flex; gap: 10px;">
+                <button class="btn btn-secondary" id="addTextBtn">Añadir texto</button>
+                <button class="btn btn-secondary" id="addArrowBtn">Añadir flecha</button>
+                <button class="btn btn-secondary" id="addRectBtn">Añadir rectángulo</button>
+                <button class="btn btn-secondary" id="addCircleBtn">Añadir círculo</button>
+                <button class="btn btn-danger" id="deleteObjectBtn">Eliminar selección</button>
+            </div>
+            <div style="border: 1px solid #ddd; min-height: 400px;">
+                <canvas id="imageCanvas" width="750" height="400"></canvas>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn btn-secondary" id="cancelImageEditBtn">Cancelar</button>
+            <button class="btn btn-primary" id="saveImageEditBtn">Guardar cambios</button>
+        </div>
+    </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
